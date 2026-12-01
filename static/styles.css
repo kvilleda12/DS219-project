@@ -1,0 +1,74 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #1c302b;
+  background: #f4f7f2;
+}
+
+body { margin: 0; }
+
+.site-header {
+  background: #163d33;
+  color: #fff;
+  padding: 1.25rem 0;
+}
+
+.page {
+  width: min(46rem, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+main { padding: 2rem 0 3rem; }
+section + section { margin-top: 2rem; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.15rem; margin-bottom: 0.85rem; }
+h3 { font-size: 1.15rem; }
+
+.capture, .card {
+  padding: 1.2rem;
+  background: #fff;
+  border: 1px solid #d1ddd5;
+  border-radius: 0.75rem;
+}
+
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  resize: vertical;
+  padding: 0.75rem;
+  border: 1px solid #7a9287;
+  border-radius: 0.45rem;
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #24594a;
+  border-radius: 0.45rem;
+  background: #24594a;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.secondary { color: #24594a; background: #fff; justify-self: start; }
+button:disabled { opacity: 0.65; cursor: default; }
+:focus-visible { outline: 2px solid #216c57; outline-offset: 3px; }
+
+.muted, .metadata { color: #4b6359; font-size: 0.875rem; }
+#privacy { margin: 0.5rem 0 0.9rem; }
+#status:not(:empty) { margin-top: 0.75rem; }
+#voice-controls { margin-bottom: 1.35rem; padding-bottom: 1.15rem; border-bottom: 1px solid #d1ddd5; }
+.voice-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+#live-transcript { background: #f4f7f2; border-radius: 0.45rem; padding: 0.75rem; margin-top: 0.75rem; }
+#live-transcript .note-text { overflow-wrap: anywhere; }
+.interim { color: #4b6359; font-style: italic; }
+.cards, .card { display: grid; gap: 0.7rem; }
+.card { overflow-wrap: anywhere; }
+.metadata { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; }
+.category { background: #e4efe8; padding: 0.15rem 0.45rem; border-radius: 0.3rem; }
+.note-text { white-space: pre-wrap; line-height: 1.5; }
+details p { margin-top: 0.45rem; }

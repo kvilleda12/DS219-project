@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tortuga</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script type="module" src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page"><h1>Tortuga</h1></div>
+  </header>
+  <main class="page">
+    <section class="capture" aria-labelledby="transcript-label">
+      <div id="voice-controls">
+        <h2>Voice capture</h2>
+        <p class="muted" id="microphone-privacy">Your browser may send microphone audio to its speech service, including while waiting for the wake phrase. Tortuga keeps text from active notes only.</p>
+        <div class="voice-buttons">
+          <button id="listen" type="button" aria-describedby="microphone-privacy" disabled>Enable listening</button>
+          <button id="start-capture" type="button" class="secondary" disabled>Start</button>
+          <button id="stop-capture" type="button" class="secondary" disabled>Stop and save</button>
+        </div>
+        <p id="voice-status" role="status">Listening is disabled.</p>
+        <div id="live-transcript" hidden>
+          <p class="muted">Live transcript</p>
+          <p class="note-text"><span id="final-speech"></span> <span id="interim-speech" class="interim"></span></p>
+        </div>
+      </div>
+      <form id="capture-form">
+        <h2><label id="transcript-label" for="transcript">Text draft</label></h2>
+        <textarea id="transcript" rows="5" required data-limit="{{ limit }}"
+                  aria-describedby="privacy" placeholder="Type or paste your thoughts…"></textarea>
+        <p id="privacy" class="muted">Your transcript is saved on this computer. If an OpenAI key is configured, the completed text is sent to OpenAI to organize into notes.</p>
+        <button id="save" type="submit">Save and organize</button>
+        <button id="discard-draft" type="button" class="secondary" hidden>Discard voice draft</button>
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+
+    <section id="unfinished" aria-labelledby="unfinished-title" hidden>
+      <h2 id="unfinished-title">Transcripts awaiting organization</h2>
+      <div id="sessions" class="cards"></div>
+    </section>
+
+    <section aria-labelledby="notes-title">
+      <h2 id="notes-title">Notes</h2>
+      <div id="notes" class="cards"></div>
+      <noscript><p>Enable JavaScript to save and view notes.</p></noscript>
+    </section>
+  </main>
+  <script id="initial-data" type="application/json">{{ {"notes": notes, "sessions": sessions} | tojson }}</script>
+</body>
+</html>
